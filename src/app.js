@@ -52,7 +52,7 @@ app.use((_req, res) => res.status(404).json({ error: "Not found" }));
 app.use((err, _req, res, _next) => {
   if (err instanceof HttpError) return res.status(err.status).json({ error: err.message, message: err.message });
   if (err instanceof multer.MulterError) {
-    const message = err.code === "LIMIT_FILE_SIZE" ? "Image must be 5 MB or smaller" : err.message;
+    const message = err.code === "LIMIT_FILE_SIZE" ? "Image must be 4 MB or smaller" : err.message;
     return res.status(400).json({ error: message, message });
   }
   if (err instanceof mongoose.Error.CastError) return res.status(404).json({ error: "Not found", message: "Not found" });

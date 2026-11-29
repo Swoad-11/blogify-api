@@ -45,7 +45,8 @@ const ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/gif", "image/we
 
 export const upload = multer({
   storage: multer.memoryStorage(),
-  limits: { fileSize: 5 * 1024 * 1024 },
+  // Vercel rejects request bodies over 4.5 MB, so stay below that.
+  limits: { fileSize: 4 * 1024 * 1024 },
   fileFilter(_req, file, cb) {
     if (ALLOWED_TYPES.has(file.mimetype)) cb(null, true);
     else cb(new HttpError(400, "Only JPG, PNG, GIF, WEBP or AVIF images are allowed"));
